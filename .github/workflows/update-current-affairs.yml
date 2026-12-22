@@ -1,0 +1,38 @@
+name: Update daily current affairs
+
+on:
+  schedule:
+    # 00:30 UTC = 06:00 AM India Standard Time
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-current-affairs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Fetch current affairs RSS feeds
+        run: python scripts/fetch_current_affairs.py
+      - name: Commit updated feed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/current-affairs.json
+          if git diff --cached --quiet; then
+            echo 'No feed changes to publish.'
+          else
+            git commit -m "Update daily current affairs feed"
+            git push
+          fi
