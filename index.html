@@ -174,4 +174,4 @@ renderCivil();document.getElementById('civilFilter').onchange=renderCivil;
 document.getElementById('civilSubmit').onclick=()=>{let score=0,attempted=0;const total=document.querySelectorAll('#civilQuestions .question').length;document.querySelectorAll('#civilQuestions .question').forEach(el=>{const d=civilData[+el.dataset.index],sel=el.querySelector('input:checked'),a=el.querySelector('.answer');if(sel){attempted++;if(+sel.value===d[3])score++}a.innerHTML='<b>'+(sel&&+sel.value===d[3]?'Correct.':'Correct answer: '+String.fromCharCode(65+d[3])+'. '+d[2][d[3]]+'.')+'</b> '+d[4];a.classList.add('show')});document.getElementById('civilScore').textContent=`Score: ${score}/${total} · Attempted: ${attempted}`};
 document.getElementById('civilReset').onclick=()=>{document.querySelectorAll('#civilQuestions input').forEach(x=>x.checked=false);document.querySelectorAll('#civilQuestions .answer').forEach(x=>x.classList.remove('show'));document.getElementById('civilScore').textContent=''};
 
-</script></body></html>
+</script></body></html> 
